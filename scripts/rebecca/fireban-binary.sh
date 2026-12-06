@@ -1510,6 +1510,45 @@ prepare_external_app_hosting() {
     colorized_echo green "PHP application hosting prerequisites are ready (Apache was not installed)."
 }
 
+prepare_external_app_php() {
+    if ! is_binary_install; then
+        colorized_echo red "PHP application hosting is available only in binary installations."
+        return 1
+    fi
+    local version="${1:-}" minimum="${2:-}" candidate extension
+    if ! [[ "$version" =~ ^8\.[0-9]$ && "$minimum" =~ ^8\.[0-9]\.[0-9]+$ ]]; then
+        colorized_echo red "Usage: prepare-external-app-php <branch> <minimum release>"
+        return 1
+    fi
+    command -v apt-get >/dev/null 2>&1 || {
+        colorized_echo red "Install PHP $minimum or newer with FPM manually, then retry."
+        return 1
+    }
+    apt-get update || return 1
+    candidate=$(apt-cache policy "php${version}-fpm" | awk '/Candidate:/{print $2}')
+    candidate="${candidate%%-*}"
+    if [ -z "$candidate" ] || ! dpkg --compare-versions "$candidate" ge "$minimum"; then
+        if ! grep -q '^ID=ubuntu' /etc/os-release; then
+            colorized_echo red "No PHP $minimum package is available. Add a repository that provides it, then retry."
+            return 1
+        fi
+        DEBIAN_FRONTEND=noninteractive apt-get install -y software-properties-common || return 1
+        add-apt-repository -y ppa:ondrej/php || return 1
+        apt-get update || return 1
+    fi
+    local packages=()
+    for extension in cli fpm mysql curl mbstring xml bcmath gd zip intl; do
+        packages+=("php${version}-${extension}")
+    done
+    DEBIAN_FRONTEND=noninteractive apt-get install -y -o Dpkg::Options::=--force-confold "${packages[@]}" || return 1
+    systemctl enable "php${version}-fpm" >/dev/null 2>&1
+    systemctl restart "php${version}-fpm" || {
+        colorized_echo red "Could not start PHP $version FPM."
+        return 1
+    }
+    colorized_echo green "PHP $version is ready."
+}
+
 prepare_external_app_node_hosting() {
     if ! is_binary_install; then
         colorized_echo red "Node.js application hosting is available only in binary installations."
@@ -4259,7 +4298,7 @@ edit_env_command() {
 }
 
 menu_commands() {
-    echo "up down restart status logs cli migrate backup backup-service database-maintenance install update uninstall script-install script-update script-uninstall core-update enable-phpmyadmin disable-phpmyadmin prepare-external-app-hosting edit edit-env ssl help"
+    echo "up down restart status logs cli migrate backup backup-service database-maintenance install update uninstall script-install script-update script-uninstall core-update enable-phpmyadmin disable-phpmyadmin prepare-external-app-hosting prepare-external-app-php edit edit-env ssl help"
 }
 
 menu_category_for() {
@@ -4268,7 +4307,7 @@ menu_category_for() {
         cli|migrate|backup|backup-service|database-maintenance) echo "Administration and data" ;;
         install|update|uninstall) echo "Install and update" ;;
         script-install|script-update|script-uninstall) echo "Script management" ;;
-		core-update|enable-phpmyadmin|disable-phpmyadmin|prepare-external-app-hosting|edit|edit-env|ssl) echo "Tools" ;;
+		core-update|enable-phpmyadmin|disable-phpmyadmin|prepare-external-app-hosting|prepare-external-app-php|edit|edit-env|ssl) echo "Tools" ;;
         *) echo "Help" ;;
     esac
 }
@@ -4295,6 +4334,7 @@ menu_description_for() {
         enable-phpmyadmin) echo "Enable phpMyAdmin on local MySQL/MariaDB" ;;
         disable-phpmyadmin) echo "Disable phpMyAdmin panel bridge" ;;
 		prepare-external-app-hosting) echo "Install isolated External Apps hosting prerequisites" ;;
+		prepare-external-app-php) echo "Install or update one PHP branch for an application template" ;;
 		edit) echo "Edit environment file" ;;
         edit-env) echo "Edit environment file" ;;
         ssl) echo "Issue or renew SSL certificates" ;;
@@ -4467,6 +4507,7 @@ usage() {
     colorized_echo yellow "  enable-phpmyadmin - Enable phpMyAdmin for local MySQL/MariaDB"
     colorized_echo yellow "  disable-phpmyadmin - Disable phpMyAdmin"
     colorized_echo yellow "  prepare-external-app-hosting - Install PHP-FPM hosting prerequisites without Apache"
+    colorized_echo yellow "  prepare-external-app-php - Install or update one PHP branch for an application template"
     colorized_echo yellow "  edit            - Edit environment file (via nano or vi editor)"
     colorized_echo yellow "  edit-env        - Edit environment file (via nano or vi editor)"
     colorized_echo yellow "  ssl             - Issue or renew SSL certificates"
@@ -4524,6 +4565,7 @@ dispatch_command() {
         enable-phpmyadmin) enable_phpmyadmin "$@" ;;
         disable-phpmyadmin) disable_phpmyadmin "$@" ;;
         prepare-external-app-hosting|prepare-php-app-hosting) prepare_external_app_hosting "$@" ;;
+        prepare-external-app-php) prepare_external_app_php "$@" ;;
         ssl) ssl_command "$@" ;;
         edit) edit_command "$@" ;;
         edit-env) edit_env_command "$@" ;;

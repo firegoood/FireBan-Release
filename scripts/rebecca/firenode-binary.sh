@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -e
 
+if [ -f "/etc/environment" ]; then
+    # shellcheck disable=SC1091
+    . /etc/environment || true
+fi
+
 APP_NAME_FROM_ARG=0
 INSTALL_DIR="/opt"
 NODE_DISCOVERY_BASE="/opt"
@@ -328,7 +333,7 @@ ui_clear() {
 }
 
 read_from_terminal() {
-    if [ ! -r /dev/tty ]; then
+    if [ ! -r /dev/tty ] || ! { : </dev/tty; } 2>/dev/null; then
         colorized_echo red "Interactive input requires an attached terminal." >&2
         return 1
     fi
@@ -1063,7 +1068,7 @@ get_node_binary_release_asset_metadata() {
             ]
             | sort_by(if .name == $name then 0 else 1 end, .name)
             | .[0].browser_download_url // empty
-        ')
+        ') || true
         if [ -n "$node_asset_url" ] && [ "$node_asset_url" != "null" ]; then
             printf '%s|%s\n' "${resolved_tag:-$node_version}" "$node_asset_url"
             return 0
@@ -1109,7 +1114,7 @@ get_node_binary_dev_artifact_metadata() {
             .assets[]?
             | select(.name == $name)
             | .browser_download_url
-        ' | head -n 1)
+        ' | head -n 1) || true
         if [ -n "$release_asset_url" ] && [ "$release_asset_url" != "null" ]; then
             release_target=$(echo "$release_payload" | jq -r '.target_commitish // empty')
             if [[ "$release_target" =~ ^[0-9a-fA-F]{7,40}$ ]]; then
@@ -1286,14 +1291,14 @@ read_node_certificate_bundle() {
     bundle_file=$(mktemp)
     : > "$bundle_file"
 
-    if [ ! -r /dev/tty ]; then
-        colorized_echo red "Node certificate input requires an attached terminal." >&2
-        rm -f "$bundle_file"
-        exit 1
+    if [ ! -r /dev/tty ] || ! { : </dev/tty; } 2>/dev/null; then
+        exec 3<&0
+    else
+        exec 3</dev/tty
     fi
 
     echo -e "Paste the Node install bundle from the panel, press ENTER on a new line when finished: "
-    while IFS= read -r line </dev/tty || [ -n "$line" ]; do
+    while IFS= read -r line <&3 || [ -n "$line" ]; do
         line="${line%$'\r'}"
         if [[ -z $line ]]; then
             if [ "$bundle_started" -eq 0 ]; then
@@ -1312,6 +1317,7 @@ read_node_certificate_bundle() {
             break
         fi
     done
+    exec 3<&-
 
     if [ "$bundle_completed" -ne 1 ]; then
         colorized_echo red "Node install bundle is incomplete. Paste the full bundle shown by the panel."
@@ -2473,7 +2479,7 @@ dispatch_command() {
     esac
     case "$cmd" in
         install)
-            if [ ! -t 0 ] && [ -r /dev/tty ]; then
+            if [ ! -t 0 ] && [ -z "${FIRENODE_NO_TTY:-${REBECCA_NODE_NO_TTY:-}}" ] && [ -r /dev/tty ] && { : </dev/tty; } 2>/dev/null; then
                 install_command </dev/tty
             else
                 install_command

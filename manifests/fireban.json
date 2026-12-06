@@ -1,31 +1,31 @@
 {
   "schema_version": 1,
   "project": "fireban",
-  "updated_at": "2026-11-11T07:07:44Z",
+  "updated_at": "2026-12-06T14:30:27Z",
   "channels": {
     "dev": {
-      "latest": "dev-429784c",
+      "latest": "dev-afadfe3",
       "builds": [
         {
-          "tag": "dev-429784c",
+          "tag": "dev-afadfe3",
           "release_tag": "fireban-dev-builds",
-          "source_sha": "429784c2056e6c8cc7dd3e23c32f52759f64bc9e",
-          "created_at": "2026-11-11T07:07:44Z",
+          "source_sha": "afadfe39d846922f1f327193993431b8c65e12ed",
+          "created_at": "2026-12-06T14:30:27Z",
           "assets": {
             "windows-amd64": {
-              "name": "fireban-windows-amd64-dev-429784c.zip",
-              "url": "https://github.com/firegoood/FireBan-Release/releases/download/fireban-dev-builds/fireban-windows-amd64-dev-429784c.zip",
-              "sha256": "79d25b6a7e4a9acb353a7d97fe69965033b5ae49d7007f48db1ed750d1cd0c65"
-            },
-            "linux-amd64": {
-              "name": "fireban-linux-amd64-dev-429784c.tar.gz",
-              "url": "https://github.com/firegoood/FireBan-Release/releases/download/fireban-dev-builds/fireban-linux-amd64-dev-429784c.tar.gz",
-              "sha256": "1d302626e31ebc2f9e958a2c40862e8ad9c4bd65e8bdae37f90744604347b381"
+              "name": "fireban-windows-amd64-dev-afadfe3.zip",
+              "url": "https://github.com/firegoood/FireBan-Release/releases/download/fireban-dev-builds/fireban-windows-amd64-dev-afadfe3.zip",
+              "sha256": "59dc6e4dbf7defd8d1f46a8bf54ca3c094f591980ff2af511a6ee82ca5a6e612"
             },
             "linux-arm64": {
-              "name": "fireban-linux-arm64-dev-429784c.tar.gz",
-              "url": "https://github.com/firegoood/FireBan-Release/releases/download/fireban-dev-builds/fireban-linux-arm64-dev-429784c.tar.gz",
-              "sha256": "05755bdfc02557fec38c198684cb95027ddd5c3b3da0c4741eaa550e3aa6f9a4"
+              "name": "fireban-linux-arm64-dev-afadfe3.tar.gz",
+              "url": "https://github.com/firegoood/FireBan-Release/releases/download/fireban-dev-builds/fireban-linux-arm64-dev-afadfe3.tar.gz",
+              "sha256": "6e3a6bb289a0cea8b2c4dbef9108225625055bb1511da77d6602963e444804c6"
+            },
+            "linux-amd64": {
+              "name": "fireban-linux-amd64-dev-afadfe3.tar.gz",
+              "url": "https://github.com/firegoood/FireBan-Release/releases/download/fireban-dev-builds/fireban-linux-amd64-dev-afadfe3.tar.gz",
+              "sha256": "4705a0660d1a18953a264990524ffb202ec7277723bb20b5c0371a4317c4294e"
             }
           }
         }
