@@ -1,31 +1,31 @@
 {
   "schema_version": 1,
   "project": "firenode",
-  "updated_at": "2026-11-10T14:40:49Z",
+  "updated_at": "2026-12-06T19:44:11Z",
   "channels": {
     "dev": {
-      "latest": "dev-cf52fc6",
+      "latest": "dev-e47a2e3",
       "builds": [
         {
-          "tag": "dev-cf52fc6",
+          "tag": "dev-e47a2e3",
           "release_tag": "firenode-dev-builds",
-          "source_sha": "cf52fc613c7af2fe7c281652f785216afe6d8bac",
-          "created_at": "2026-11-10T14:40:49Z",
+          "source_sha": "e47a2e3d09878e02ebb3a21ce46ef65fac96e44a",
+          "created_at": "2026-12-06T19:44:11Z",
           "assets": {
-            "windows-amd64": {
-              "name": "firenode-windows-amd64.exe-dev-cf52fc6",
-              "url": "https://github.com/firegoood/FireBan-Release/releases/download/firenode-dev-builds/firenode-windows-amd64.exe-dev-cf52fc6",
-              "sha256": "ba0a81c38c3725cc125f5950799beedfa4e83c2feab43fb589b1198f0b19730e"
+            "linux-arm64": {
+              "name": "firenode-linux-arm64-dev-e47a2e3",
+              "url": "https://github.com/firegoood/FireBan-Release/releases/download/firenode-dev-builds/firenode-linux-arm64-dev-e47a2e3",
+              "sha256": "ef17e293fe971787d693df58b85a99f5e55ca2c6ab5d0271212a84e6d4481315"
             },
             "linux-amd64": {
-              "name": "firenode-linux-amd64-dev-cf52fc6",
-              "url": "https://github.com/firegoood/FireBan-Release/releases/download/firenode-dev-builds/firenode-linux-amd64-dev-cf52fc6",
-              "sha256": "8007274103ac0d74c34b6a4f6a37db975a97450b1a0950559a94c309b03f4281"
+              "name": "firenode-linux-amd64-dev-e47a2e3",
+              "url": "https://github.com/firegoood/FireBan-Release/releases/download/firenode-dev-builds/firenode-linux-amd64-dev-e47a2e3",
+              "sha256": "140428af15244acbe7991f092dbc822dc1a4ffdd6e20bea4ba990ab367d6aa5a"
             },
-            "linux-arm64": {
-              "name": "firenode-linux-arm64-dev-cf52fc6",
-              "url": "https://github.com/firegoood/FireBan-Release/releases/download/firenode-dev-builds/firenode-linux-arm64-dev-cf52fc6",
-              "sha256": "0df0f126ae5011a6da473dfa3b5f47fe15d8d5b54f7c8aa933f59af9d6e57f9b"
+            "windows-amd64": {
+              "name": "firenode-windows-amd64.exe-dev-e47a2e3",
+              "url": "https://github.com/firegoood/FireBan-Release/releases/download/firenode-dev-builds/firenode-windows-amd64.exe-dev-e47a2e3",
+              "sha256": "954b6590f6380af4817c46dc1c98eacc0525079cbaa48551d59678147a188b87"
             }
           }
         }
